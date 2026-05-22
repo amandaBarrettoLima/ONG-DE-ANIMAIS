@@ -1,0 +1,14 @@
+<div class="modal-overlay" id="modalDeletaAnimal">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalDeletaAnimal')">✕</button>
+        <h3> Deletar Animal</h3>
+        <form action="ManterAnimal" method="POST">
+            <input type="hidden" name="btnop" value="Deleta">
+            <div class="form-group"><label>ID do Animal</label><input type="number" name="txtid" required min="1"></div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">🗑️ Deletar</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalDeletaAnimal')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

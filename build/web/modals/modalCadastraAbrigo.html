@@ -1,0 +1,21 @@
+<div class="modal-overlay" id="modalCadastraAbrigo">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalCadastraAbrigo')">✕</button>
+        <h3>Cadastrar Abrigo</h3>
+        <form action="ManterAbrigo" method="POST">
+            <input type="hidden" name="btnop" value="Cadastra">
+            <div class="form-grid">
+                <div class="form-group"><label>Nome do Abrigo</label><input type="text" name="txtnome" required></div>
+                <div class="form-group"><label>Telefone</label><input type="text" name="txttelefone" required></div>
+                <div class="form-group"><label>Rua</label><input type="text" name="txtrua" required></div>
+                <div class="form-group"><label>Número</label><input type="number" name="txtnumero" required></div>
+                <div class="form-group"><label>Cidade</label><input type="text" name="txtcidade" required></div>
+                <div class="form-group"><label>CEP</label><input type="text" name="txtcep" required></div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">💾 Salvar</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalCadastraAbrigo')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

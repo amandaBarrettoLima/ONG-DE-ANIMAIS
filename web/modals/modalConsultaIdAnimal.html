@@ -1,0 +1,14 @@
+<div class="modal-overlay" id="modalConsultaIdAnimal">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalConsultaIdAnimal')">✕</button>
+        <h3>Consultar Animal por ID</h3>
+        <form action="ManterAnimal" method="POST">
+            <input type="hidden" name="btnop" value="ConsultaById">
+            <div class="form-group"><label>ID do Animal</label><input type="number" name="txtid" required min="1"></div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">🔍 Consultar</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalConsultaIdAnimal')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

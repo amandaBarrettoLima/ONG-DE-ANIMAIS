@@ -1,0 +1,15 @@
+<!-- Modal: Excluir Abrigo -->
+<div class="modal-overlay" id="modalDeletaAbrigo">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalDeletaAbrigo')">✕</button>
+        <h3>Excluir Abrigo</h3>
+        <form action="ManterAbrigo" method="POST">
+            <input type="hidden" name="btnop" value="Deleta">
+            <div class="form-group"><label>ID do Abrigo</label><input type="number" name="txtid" required min="1"></div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-danger">🗑️ Excluir</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalDeletaAbrigo')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

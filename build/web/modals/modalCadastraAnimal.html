@@ -1,0 +1,36 @@
+
+<div class="modal-overlay" id="modalCadastraAnimal">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalCadastraAnimal')">✕</button>
+        <h3>Cadastrar Animal</h3>
+        <form action="ManterAnimal" method="POST">
+            <input type="hidden" name="btnop" value="Cadastra">
+            <div class="form-grid">
+                <div class="form-group"><label>Nome</label><input type="text" name="txtnome" required></div>
+                <div class="form-group"><label>Espécie</label><input type="text" name="txtespecie" required></div>
+                <div class="form-group"><label>Raça</label><input type="text" name="txtraca" required></div>
+                <div class="form-group"><label>Idade (anos)</label><input type="number" name="txtidade" required min="0"></div>
+                <div class="form-group"><label>Sexo</label>
+                    <select name="txtsexo">
+                        <option value="Macho">Macho</option>
+                        <option value="Fêmea">Fêmea</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Peso (kg)</label><input type="number" step="0.1" name="txtpeso" required></div>
+                <div class="form-group"><label>Vacinado</label>
+                    <select name="txtvacinado">
+                        <option value="1">Sim</option>
+                        <option value="0">Não</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Data de Entrada</label><input type="date" name="txtdataentrada" required></div>
+                <div class="form-group"><label>Cor</label><input type="text" name="txtcor" required></div>
+                <div class="form-group"><label>ID do Abrigo</label><input type="number" name="txtidabrigo" required min="1"></div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success">💾 Salvar</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalCadastraAnimal')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
