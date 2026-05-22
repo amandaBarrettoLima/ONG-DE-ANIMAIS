@@ -1,10 +1,10 @@
-# 🐾 ONG Animais — Sistema de Gestão com Padrão Decorator
+#  ONG Animais — Sistema de Gestão com Padrão Decorator
 
 Aplicação web Java EE para gerenciamento de animais e abrigos de uma ONG, com foco didático na aplicação de padrões de projeto GoF: **Decorator**, **Command + Factory** e **Builder**.
 
 ---
 
-## 📋 Sumário
+##  Sumário
 
 - [Sobre o Projeto](#sobre-o-projeto)
 - [Funcionalidades](#funcionalidades)
