@@ -1,0 +1,17 @@
+<div class="modal-overlay" id="modalConsultaIdServico">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalConsultaIdServico')">✕</button>
+        <h3>🔍 Consultar Serviço por ID</h3>
+        <form action="ManterServico" method="POST">
+            <input type="hidden" name="btnop" value="ConsultaById">
+            <div class="form-group">
+                <label>ID do Serviço</label>
+                <input type="number" name="txtid" placeholder="Ex: 1" required min="1">
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-animal">🔍 Consultar</button>
+                <button type="button" class="btn btn-back" onclick="fecharModal('modalConsultaIdServico')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="modal-overlay" id="modalRegistraServicosAnimal">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalRegistraServicosAnimal')">✕</button>
+        <h3>🩺 Registrar Serviços no Animal</h3>
+        <form action="ManterAnimalServico" method="POST" id="formRegistraServicos">
+            <input type="hidden" name="btnop" value="RegistraServicos">
+
+            <div class="form-group">
+                <label>ID do Animal</label>
+                <input type="number" name="txtidanimal" id="inputIdAnimal"
+                       placeholder="Ex: 1" required min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Data de Realização</label>
+                <input type="date" name="txtdata" required
+                       value="<script>document.write(new Date().toISOString().split('T')[0])</script>">
+            </div>
+
+            <div class="form-group">
+                <label>Observação (opcional)</label>
+                <input type="text" name="txtobservacao" placeholder="Ex: Animal reagiu bem à vacina">
+            </div>
+
+            <fieldset style="margin-top:14px;padding:14px;border:1px solid var(--borda);border-radius:6px;">
+                <legend style="font-weight:600;padding:0 8px;font-size:0.9rem;">Serviços Disponíveis</legend>
+                <p style="font-size:0.78rem;color:var(--texto-suave);margin-bottom:10px;">
+                    Selecione um ou mais serviços. Os preços são carregados do banco de dados.
+                </p>
+                <div id="listaServicosRegistro">
+                    <p style="color:var(--texto-suave);font-size:0.85rem;">Carregando serviços...</p>
+                </div>
+            </fieldset>
+
+            <div class="form-actions" style="margin-top:16px;">
+                <button type="submit" class="btn btn-success">💾 Registrar Serviços</button>
+                <button type="button" class="btn btn-back"
+                        onclick="fecharModal('modalRegistraServicosAnimal')">Cancelar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+(function () {
+    // Carrega a lista de servicos do banco via endpoint JSON ao abrir o modal
+    function carregarServicos() {
+        const container = document.getElementById('listaServicosRegistro');
+
+        fetch('ManterServico?btnop=ConsultaTodosJSON')
+            .then(r => {
+                if (!r.ok) throw new Error('sem endpoint JSON');
+                return r.json();
+            })
+            .then(servicos => {
+                if (servicos.length === 0) {
+                    container.innerHTML = '<p style="color:var(--texto-suave)">Nenhum serviço cadastrado.</p>';
+                    return;
+                }
+                container.innerHTML = servicos.map(s => `
+                    <label style="display:flex;align-items:center;gap:10px;
+                                  padding:8px 10px;margin-bottom:6px;
+                                  border:1px solid var(--borda);border-radius:6px;
+                                  cursor:pointer;">
+                        <input type="checkbox" name="chkServico" value="${s.idServico}"
+                               style="accent-color:var(--verde-escuro);width:16px;height:16px;">
+                        <span style="flex:1">${s.nomeServico}</span>
+                        <strong style="color:var(--verde-escuro)">
+                            R$ ${parseFloat(s.valor).toFixed(2).replace('.', ',')}
+                        </strong>
+                    </label>`
+                ).join('');
+            })
+            .catch(() => {
+                // Fallback caso nao exista endpoint JSON ainda:
+                // Faz GET normal na pagina de consulta e avisa o usuario
+                container.innerHTML = `
+                    <p style="font-size:0.82rem;color:var(--texto-suave);">
+                        Não foi possível carregar automaticamente.
+                        <a href="ManterServico?btnop=ConsultaTodos" target="_blank"
+                           style="color:var(--laranja)">Abra a lista de serviços ↗</a>
+                        e informe os IDs abaixo:
+                    </p>
+                    <div class="form-group" style="margin-top:8px;">
+                        <input type="text" id="idsServicosFallback"
+                               placeholder="Ex: 1, 2, 4" style="width:100%">
+                    </div>`;
+
+                document.getElementById('formRegistraServicos')
+                    .addEventListener('submit', function () {
+                        const campo = document.getElementById('idsServicosFallback');
+                        if (!campo) return;
+                        campo.value.split(',').map(v => v.trim()).filter(Boolean).forEach(id => {
+                            const inp = document.createElement('input');
+                            inp.type = 'hidden';
+                            inp.name = 'chkServico';
+                            inp.value = id;
+                            this.appendChild(inp);
+                        });
+                    });
+            });
+    }
+
+    // Carrega ao abrir o modal
+    const btn = document.querySelector('[onclick="abrirModal(\'modalRegistraServicosAnimal\')"]');
+    if (btn) {
+        btn.addEventListener('click', function () {
+            setTimeout(carregarServicos, 100);
+        });
+    }
+
+    // Também carrega na inicializacao caso o modal já esteja aberto
+    carregarServicos();
+})();
+</script>

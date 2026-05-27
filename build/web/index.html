@@ -5,6 +5,31 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>ONG Animais</title>
         <link rel="stylesheet" href="css/estilo.css">
+        <style>
+            .radio-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .radio-card {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 10px 14px;
+                border: 1.5px solid var(--borda);
+                border-radius: 6px;
+                cursor: pointer;
+                font-size: 0.88rem;
+                transition: background 0.15s, border-color 0.15s;
+            }
+            .radio-card:hover {
+                background: var(--verde-palido);
+                border-color: var(--verde-medio);
+            }
+            .radio-card input[type=radio] {
+                accent-color: var(--verde-escuro);
+            }
+        </style>
     </head>
     <body>
 
@@ -19,7 +44,7 @@
         <div class="container">
 
             <div class="alert-box">
-                <h2> Animais Não Vacinados</h2>
+                <h2>️ Animais Não Vacinados</h2>
                 <table id="tabelaNaoVacinados">
                     <thead>
                         <tr>
@@ -31,82 +56,104 @@
                     </thead>
                     <tbody></tbody>
                 </table>
-                <p style="margin-top:10px; font-size:0.82rem; color:#888;">
+                <p style="margin-top:10px;font-size:0.82rem;color:#888;">
                     Para atualizar esta lista, clique em
-                    <a href="ManterAnimal?btnop=NaoVacinados" style="color:var(--laranja); font-weight:600;">Recarregar ⟳</a>
+                    <a href="ManterAnimal?btnop=NaoVacinados" style="color:var(--laranja);font-weight:600;">Recarregar ⟳</a>
                 </p>
             </div>
 
             <div class="card">
-                <h2>Gerenciar Animais</h2>
+
+
+                <h2> Gerenciar Animais</h2>
                 <div class="btn-grid">
-                    <button class="btn btn-animal" onclick="abrirModal('modalCadastraAnimal')">Inserir Animal</button>
-                    <button class="btn btn-danger"  onclick="abrirModal('modalDeletaAnimal')"> Deletar Animal</button>
-                    <button class="btn btn-warning" onclick="abrirModal('modalAtualizaAnimal')"> Atualizar Animal</button>
-                    <button class="btn btn-animal"  onclick="abrirModal('modalConsultaIdAnimal')">Consultar por ID</button>
-                    <button class="btn btn-animal"  onclick="abrirModal('modalServicosAnimal')">Serviços Adicionais</button>
+                    <button class="btn btn-animal"  onclick="abrirModal('modalCadastraAnimal')"> Inserir Animal</button>
+                    <button class="btn btn-danger"   onclick="abrirModal('modalDeletaAnimal')">️ Deletar Animal</button>
+                    <button class="btn btn-warning"  onclick="abrirModal('modalAtualizaAnimal')">️ Atualizar Animal</button>
+                    <button class="btn btn-animal"   onclick="abrirModal('modalConsultaIdAnimal')"> Consultar por ID</button>
+                    <button class="btn btn-animal"   onclick="abrirModal('modalServicosAnimal')"> Serviços Adicionais</button>
                     <a class="btn btn-primary" href="ManterAnimal?btnop=ConsultaTodos"> Consultar Todos</a>
                 </div>
 
-                <h2 style="margin-top:22px;"> Gerenciar Abrigos</h2>
+
+                <h2 style="margin-top:26px;"> Gerenciar Abrigos</h2>
                 <div class="btn-grid">
                     <button class="btn btn-abrigo"  onclick="abrirModal('modalCadastraAbrigo')"> Inserir Abrigo</button>
                     <button class="btn btn-danger"   onclick="abrirModal('modalDeletaAbrigo')">️ Excluir Abrigo</button>
                     <button class="btn btn-warning"  onclick="abrirModal('modalAtualizaAbrigo')">️ Atualizar Abrigo</button>
-                    <button class="btn btn-abrigo"   onclick="abrirModal('modalConsultaIdAbrigo')">Consultar por ID</button>
+                    <button class="btn btn-abrigo"   onclick="abrirModal('modalConsultaIdAbrigo')"> Consultar por ID</button>
+                    <button class="btn btn-abrigo"   onclick="abrirModal('modalAnimaisPorAbrigo')"> Animais do Abrigo</button>
                     <a class="btn btn-primary" href="ManterAbrigo?btnop=ConsultaTodos">Consultar Todos</a>
+                    <a class="btn btn-primary" href="ManterAnimalServico?btnop=ConsultaTodosServicosAnimais">
+                        📋 Histórico de Serviços
+                    </a>
                 </div>
-            </div>
 
+
+                <h2 style="margin-top:26px;">🩺 Gerenciar Serviços</h2>
+                <div class="btn-grid">
+                    <button class="btn btn-animal"  onclick="abrirModal('modalCadastraServico')"> Inserir Serviço</button>
+                    <button class="btn btn-danger"   onclick="abrirModal('modalDeletaServico')">️ Deletar Serviço</button>
+                    <button class="btn btn-warning"  onclick="abrirModal('modalAtualizaServico')">️ Atualizar Serviço</button>
+                    <button class="btn btn-animal"   onclick="abrirModal('modalConsultaIdServico')"> Consultar por ID</button>
+                    <a class="btn btn-primary" href="ManterServico?btnop=ConsultaTodos"> Consultar Todos</a>
+                </div>
+
+            </div>
         </div>
 
         <!-- Contêiner onde os modais externos são injetados dinamicamente -->
         <div id="modais-container"></div>
 
-        <footer>ONG Animais — Sistema de Gestão (Desenvolvido por Amanda Barreto Lima)</footer>
+        <footer> ONG Animais — Sistema de Gestão (Desenvolvido por Amanda Barreto Lima)</footer>
 
         <script>
-            // ─── Funções de modal ────────────────────────────────────────────
             function abrirModal(id) {
                 document.getElementById(id).classList.add('open');
             }
             function fecharModal(id) {
                 document.getElementById(id).classList.remove('open');
             }
+
             window.addEventListener('click', function (e) {
                 document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
-                    if (e.target === m) m.classList.remove('open');
+                    if (e.target === m)
+                        m.classList.remove('open');
                 });
             });
 
-            // ─── Carrega modais externos via fetch ───────────────────────────
-            // Lista dos arquivos de modal na pasta modals/
             const modais = [
+                // Animais
                 'modals/modalCadastraAnimal.html',
                 'modals/modalDeletaAnimal.html',
                 'modals/modalAtualizaAnimal.html',
                 'modals/modalConsultaIdAnimal.html',
+                'modals/modalServicosAnimal.html',
+                // Abrigos
                 'modals/modalCadastraAbrigo.html',
                 'modals/modalDeletaAbrigo.html',
                 'modals/modalAtualizaAbrigo.html',
                 'modals/modalConsultaIdAbrigo.html',
-                'modals/modalServicosAnimal.html'
+                'modals/modalAnimaisPorAbrigo.html',
+                // Servicos
+                'modals/modalCadastraServico.html',
+                'modals/modalDeletaServico.html',
+                'modals/modalAtualizaServico.html',
+                'modals/modalConsultaIdServico.html'
             ];
 
             const container = document.getElementById('modais-container');
-
             Promise.all(
-                modais.map(url =>
-                    fetch(url).then(r => {
-                        if (!r.ok) throw new Error('Não encontrado: ' + url);
-                        return r.text();
-                    })
-                )
-            ).then(htmls => {
+                    modais.map(url =>
+                        fetch(url).then(r => {
+                            if (!r.ok)
+                                throw new Error('Não encontrado: ' + url);
+                            return r.text();
+                        })
+                    )
+                    ).then(htmls => {
                 container.innerHTML = htmls.join('\n');
-            }).catch(err => {
-                console.error('Erro ao carregar modais:', err);
-            });
+            }).catch(err => console.error('Erro ao carregar modais:', err));
         </script>
     </body>
 </html>

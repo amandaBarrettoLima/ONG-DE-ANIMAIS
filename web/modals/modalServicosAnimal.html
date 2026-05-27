@@ -1,33 +1,61 @@
-<form action="ManterAnimal" method="post">
-    <input type="hidden" name="btnop" value="ConsultaServicos"/>
+<div class="modal-overlay" id="modalServicosAnimal">
+    <div class="modal">
+        <button class="modal-close" onclick="fecharModal('modalServicosAnimal')">✕</button>
+        <h3>🩺 Serviços Adicionais</h3>
+        <form action="ManterAnimalServico" method="POST">
+            <input type="hidden" name="btnop" value="RegistraServicos">
 
-    <div class="form-group">
-        <label for="txtid">ID do Animal</label>
-        <input type="number" id="txtid" name="txtid" class="form-control" required/>
+            <div class="form-group">
+                <label>ID DO ANIMAL</label>
+                <input type="number" name="txtidanimal" placeholder="Ex: 1" required min="1">
+            </div>
+
+            <div class="form-group">
+                <label>DATA DE REALIZAÇÃO</label>
+                <input type="date" name="txtdata" required>
+            </div>
+
+            <div class="form-group">
+                <label>OBSERVAÇÃO (opcional)</label>
+                <input type="text" name="txtobservacao" placeholder="Ex: Animal reagiu bem">
+            </div>
+
+            <fieldset style="margin-top:14px;padding:14px;border:1px solid var(--borda);border-radius:6px;">
+                <legend style="font-weight:600;padding:0 8px;font-size:0.9rem;">Serviços</legend>
+                <p style="font-size:0.78rem;color:var(--texto-suave);margin-bottom:12px;">
+                    Consulte os IDs em
+                    <a href="ManterServico?btnop=ConsultaTodos" target="_blank"
+                       style="color:var(--laranja);">Ver todos os serviços ↗</a>
+                </p>
+                <div id="camposServico">
+                    <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
+                        <input type="number" name="chkServico" placeholder="ID do serviço"
+                               min="1" required style="width:100%">
+                        <button type="button" onclick="adicionarCampoServico()"
+                                class="btn btn-animal"
+                                style="white-space:nowrap;padding:8px 12px;">+ Adicionar</button>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-actions" style="margin-top:16px;">
+                <button type="submit" class="btn btn-success">💾 Registrar Serviços</button>
+                <button type="button" class="btn btn-back"
+                        onclick="fecharModal('modalServicosAnimal')">Cancelar</button>
+            </div>
+        </form>
     </div>
+</div>
 
-    <fieldset style="margin-top:16px; padding:12px; border:1px solid #ddd; border-radius:8px;">
-        <legend style="font-weight:600; padding:0 8px;">Servicos</legend>
-
-        <div class="form-check">
-            <input type="checkbox" id="chkVacina" name="chkVacina" class="form-check-input"/>
-            <label for="chkVacina" class="form-check-label">💉 Vacinacao &mdash; R$ 80,00</label>
-        </div>
-        <div class="form-check">
-            <input type="checkbox" id="chkCastracao" name="chkCastracao" class="form-check-input"/>
-            <label for="chkCastracao" class="form-check-label">✂️ Castracao &mdash; R$ 250,00</label>
-        </div>
-        <div class="form-check">
-            <input type="checkbox" id="chkMicrochip" name="chkMicrochip" class="form-check-input"/>
-            <label for="chkMicrochip" class="form-check-label">📡 Microchip &mdash; R$ 120,00</label>
-        </div>
-        <div class="form-check">
-            <input type="checkbox" id="chkBanho" name="chkBanho" class="form-check-input"/>
-            <label for="chkBanho" class="form-check-label">🛁 Banho e Tosa &mdash; R$ 60,00</label>
-        </div>
-    </fieldset>
-
-    <div class="form-actions" style="margin-top:20px;">
-        <button type="submit" class="btn btn-primary">🩺 Calcular Servicos</button>
-    </div>
-</form>
+<script>
+function adicionarCampoServico() {
+    var container = document.getElementById('camposServico');
+    var div = document.createElement('div');
+    div.style.cssText = 'display:flex;gap:8px;align-items:center;margin-bottom:8px;';
+    div.innerHTML =
+        '<input type="number" name="chkServico" placeholder="ID do serviço" min="1" style="width:100%">' +
+        '<button type="button" onclick="this.parentElement.remove()" ' +
+        'class="btn btn-danger" style="white-space:nowrap;padding:8px 12px;">✕</button>';
+    container.appendChild(div);
+}
+</script>

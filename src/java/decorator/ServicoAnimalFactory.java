@@ -1,30 +1,31 @@
 package decorator;
 
+import DAO.IServicoAdicionalDAO;
 import model.Animal;
+import model.ServicoAdicional;
+import java.util.List;
 
 /**
- * Factory utilitaria — monta o objeto ServicoAnimal com os decorators
- * a partir dos parametros que chegam da requisicao HTTP.
- *
- * Uso tipico no servlet:
- *   ServicoAnimal servico = ServicoAnimalFactory.montar(animal, true, false, true, true);
+ * Factory atualizada: monta os decorators a partir dos IDs selecionados,
+ * buscando os servicos (e seus valores) no banco via IServicoAdicionalDAO.
  */
 public class ServicoAnimalFactory {
 
     private ServicoAnimalFactory() {}
 
     public static ServicoAnimal montar(Animal animal,
-                                       boolean vacina,
-                                       boolean castracao,
-                                       boolean microchip,
-                                       boolean banho) {
-        ServicoAnimal servico = new AnimalBase(animal);
+                                       List<Integer> idsSelecionados,
+                                       IServicoAdicionalDAO servicoDAO)
+            throws Exception {
 
-        if (vacina)     servico = new VacinaDecorator(servico);
-        if (castracao)  servico = new CastracaoDecorator(servico);
-        if (microchip)  servico = new MicrochipDecorator(servico);
-        if (banho)      servico = new BanhoDecorator(servico);
+        ServicoAnimal resultado = new AnimalBase(animal);
 
-        return servico;
+        List<model.ServicoAdicional> todos = servicoDAO.consultarTodos();
+        for (model.ServicoAdicional s : todos) {
+            if (idsSelecionados.contains(s.getIdServico())) {
+                resultado = new ServicoDBDecorator(resultado, s);
+            }
+        }
+        return resultado;
     }
 }

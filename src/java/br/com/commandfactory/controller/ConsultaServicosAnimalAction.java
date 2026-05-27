@@ -1,56 +1,77 @@
 package br.com.commandfactory.controller;
 
 import DAO.IAnimalDAO;
+import DAO.IServicoAdicionalDAO;
 import decorator.ServicoAnimal;
 import decorator.ServicoAnimalFactory;
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import model.Animal;
+import model.ServicoAdicional;
+import pagamento.PagamentoFactory;
+import pagamento.RegraDePagamento;
+import pagamento.Venda;
 
-/**
- * Action que monta os servicos do animal usando o Decorator
- * e envia descricao + custo total para a view.
- */
 public class ConsultaServicosAnimalAction implements ICommand {
 
     private final IAnimalDAO animalDAO;
+    private final IServicoAdicionalDAO servicoDAO;
 
-    public ConsultaServicosAnimalAction(IAnimalDAO animalDAO) {
-        this.animalDAO = animalDAO;
+    public ConsultaServicosAnimalAction(IAnimalDAO animalDAO, IServicoAdicionalDAO servicoDAO) {
+        this.animalDAO  = animalDAO;
+        this.servicoDAO = servicoDAO;
     }
 
     @Override
-    public String executar(HttpServletRequest request, HttpServletResponse response)
+    public String executar(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
-
-        String pagina;
         try {
+            // 1. Busca o animal pelo id
             Animal animal = Animal.builder()
-                    .idAnimal(Integer.parseInt(request.getParameter("txtid")))
-                    .build();
+                .idAnimal(Integer.parseInt(req.getParameter("txtidanimal")))
+                .build();
             animal = animalDAO.consultarById(animal);
 
-            boolean vacina    = "on".equals(request.getParameter("chkVacina"));
-            boolean castracao = "on".equals(request.getParameter("chkCastracao"));
-            boolean microchip = "on".equals(request.getParameter("chkMicrochip"));
-            boolean banho     = "on".equals(request.getParameter("chkBanho"));
+            // 2. IDs dos servicos marcados como checkbox
+            String[] ids = req.getParameterValues("chkServico");
+            List<Integer> idsSelecionados = new ArrayList<>();
+            if (ids != null) {
+                for (String id : ids) idsSelecionados.add(Integer.parseInt(id));
+            }
 
-            ServicoAnimal servico = ServicoAnimalFactory.montar(animal, vacina, castracao, microchip, banho);
+            // 3. Monta os servicos selecionados para calcular custo (Decorator)
+            ServicoAnimal servicoDecorado = ServicoAnimalFactory.montar(animal, idsSelecionados, servicoDAO);
 
-            request.setAttribute("servicoDescricao", servico.getDescricao());
-            request.setAttribute("servicoCusto", String.format("R$ %.2f", servico.getCusto()));
-            request.setAttribute("animal", animal);
+            // 4. Lista real dos servicos selecionados para passar ao pagamento
+            List<ServicoAdicional> servicosSelecionados = servicoDAO.consultarTodos()
+                .stream()
+                .filter(s -> idsSelecionados.contains(s.getIdServico()))
+                .toList();
 
-            pagina = "resultadoServicosAnimal.jsp";
+            // 5. Pagamento via DIP (Strategy)
+            String tipoPagamento = req.getParameter("tipoPagamento");
+            RegraDePagamento regra = PagamentoFactory.criar(tipoPagamento);
+            Venda venda = new Venda();
+            venda.setRegraDePagamento(regra);
+            double total = venda.calcularTotal(servicosSelecionados);
+
+            req.setAttribute("animal",          animal);
+            req.setAttribute("servicoDescricao", servicoDecorado.getDescricao());
+            req.setAttribute("servicoCusto",     String.format("R$ %.2f", total));
+            req.setAttribute("tipoPagamento",    regra.getNomePagamento());
+            return "resultadoServicosAnimal.jsp";
 
         } catch (ClassNotFoundException | SQLException ex) {
-            request.setAttribute("message", "Erro: " + ex.getMessage());
-            pagina = "erro.jsp";
+            req.setAttribute("message", "Erro: " + ex.getMessage());
+            return "erro.jsp";
+        } catch (Exception ex) {
+            req.setAttribute("message", "Erro: " + ex.getMessage());
+            return "erro.jsp";
         }
-
-        return pagina;
     }
 }
