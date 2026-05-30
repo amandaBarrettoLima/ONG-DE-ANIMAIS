@@ -9,12 +9,12 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
     <div class="card">
-        <h2>✏️ Atualizar Abrigo</h2>
+        <h2> Atualizar Abrigo</h2>
         <%
             Abrigo a = (Abrigo) request.getAttribute("a");
             if (a != null && a.getNomeAbrigo() != null) {
@@ -51,16 +51,16 @@
                 <% } %>
             </div>
             <div class="form-actions">
-                <button type="submit" class="btn btn-success">💾 Salvar Alterações</button>
-                <a href="index.html" class="btn btn-back">⬅️ Cancelar</a>
+                <button type="submit" class="btn btn-success"> Salvar Alterações</button>
+                <a href="index.html" class="btn btn-back">️ Cancelar</a>
             </div>
         </form>
         <% } else { %>
         <div class="msg-error">Abrigo não encontrado.</div>
-        <a href="index.html" class="btn btn-back">⬅️ Voltar</a>
+        <a href="index.html" class="btn btn-back">️ Voltar</a>
         <% } %>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer> ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

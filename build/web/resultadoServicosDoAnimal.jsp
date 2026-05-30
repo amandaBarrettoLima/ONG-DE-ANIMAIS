@@ -18,47 +18,62 @@
     <div class="card">
         <%
             List<AnimalServico> historico = (List<AnimalServico>) request.getAttribute("historico");
+            String totalPago     = (String) request.getAttribute("totalPago");
+            String tipoPagamento = (String) request.getAttribute("tipoPagamento");
             SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-            double total = 0;
-            String nomeAnimal = (!historico.isEmpty()) ? historico.get(0).getAnimal().getNomeAnimal() : "Animal #" + request.getAttribute("idAnimal");
+            String nomeAnimal = (!historico.isEmpty())
+                ? historico.get(0).getAnimal().getNomeAnimal()
+                : "Animal #" + request.getAttribute("idAnimal");
         %>
+
         <h2>🩺 Serviços Registrados — <%= nomeAnimal %></h2>
 
+        <% if (totalPago != null) { %>
+        <div class="detalhe-box" style="margin-bottom:20px;">
+            <div class="detalhe-item">
+                <label>Forma de Pagamento</label>
+                <span><%= tipoPagamento %></span>
+            </div>
+            <div class="detalhe-item">
+                <label>Total Pago</label>
+                <span><strong style="color:var(--verde-escuro);font-size:1.1rem;"><%= totalPago %></strong></span>
+            </div>
+        </div>
+        <% } %>
+
         <% if (historico == null || historico.isEmpty()) { %>
-            <p style="color:var(--texto-suave);margin-top:12px;">Nenhum serviço registrado para este animal.</p>
+            <p style="color:var(--texto-suave);">Nenhum serviço registrado para este animal.</p>
         <% } else { %>
         <table>
             <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Serviço</th>
-                    <th>Descrição</th>
-                    <th>Valor</th>
+                    <th>Valor Cobrado</th>
+                    <th>Pagamento</th>
                     <th>Data</th>
                     <th>Observação</th>
                 </tr>
             </thead>
             <tbody>
-                <% for (AnimalServico as : historico) {
-                       total += as.getServico().getValor(); %>
+                <% for (AnimalServico as : historico) { %>
                 <tr>
-                    <td><%= as.getIdAnimalServico() %></td>
                     <td><strong><%= as.getServico().getNomeServico() %></strong></td>
-                    <td><%= as.getServico().getDescricao() %></td>
-                    <td>R$ <%= String.format("%.2f", as.getServico().getValor()) %></td>
+                    <td>R$ <%= String.format("%.2f", as.getValorPago()) %></td>
+                    <td>
+                        <%
+                            String pag = as.getFormaPagamento();
+                            String icon = "dinheiro".equalsIgnoreCase(pag) ? "💵" :
+                                          "pix".equalsIgnoreCase(pag)      ? "⚡" :
+                                          "credito".equalsIgnoreCase(pag)  ? "💳" : "💳";
+                        %>
+                        <%= icon %> <%= pag %>
+                    </td>
                     <td><%= sdf.format(as.getDataRealizacao()) %></td>
-                    <td><%= as.getObservacao() != null ? as.getObservacao() : "—" %></td>
+                    <td><%= as.getObservacao() != null && !as.getObservacao().isEmpty()
+                                ? as.getObservacao() : "—" %></td>
                 </tr>
                 <% } %>
             </tbody>
-            <tfoot>
-                <tr style="font-weight:700;background:var(--verde-palido);">
-                    <td colspan="3" style="text-align:right;padding:10px;">Total gasto:</td>
-                    <td colspan="3" style="padding:10px;color:var(--verde-escuro);">
-                        R$ <%= String.format("%.2f", total) %>
-                    </td>
-                </tr>
-            </tfoot>
         </table>
         <% } %>
 

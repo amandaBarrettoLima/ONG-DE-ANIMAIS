@@ -10,12 +10,12 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
     <div class="card">
-        <h2>🏠 Todos os Abrigos</h2>
+        <h2>Todos os Abrigos</h2>
         <%
             List<Abrigo> lista = (List<Abrigo>) request.getAttribute("lista");
         %>
@@ -39,19 +39,19 @@
                     <td>
                         <a href="ManterAbrigo?btnop=Deleta&txtid=<%= a.getIdAbrigo() %>"
                            onclick="return confirm('Confirmar exclusão?')"
-                           class="btn btn-danger" style="padding:4px 10px; font-size:0.75rem;">🗑️</a>
+                           class="btn btn-danger" style="padding:4px 10px; font-size:0.75rem;">️</a>
                         <a href="ManterAbrigo?btnop=Atualiza&txtid=<%= a.getIdAbrigo() %>"
-                           class="btn btn-warning" style="padding:4px 10px; font-size:0.75rem;">✏️</a>
+                           class="btn btn-warning" style="padding:4px 10px; font-size:0.75rem;">️</a>
                     </td>
                 </tr>
                 <% } %>
             </tbody>
         </table>
         <div class="form-actions" style="margin-top:20px;">
-            <a href="index.html" class="btn btn-back">⬅️ Voltar ao Início</a>
+            <a href="index.html" class="btn btn-back">️ Voltar ao Início</a>
         </div>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer> ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

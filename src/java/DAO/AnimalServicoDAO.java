@@ -14,13 +14,17 @@ public class AnimalServicoDAO implements IAnimalServicoDAO {
     public void registrar(List<AnimalServico> registros) throws ClassNotFoundException, SQLException {
         Connection con = Conexao.getConexaoMySQL();
         PreparedStatement cmd = con.prepareStatement(
-            "INSERT INTO animal_servico (id_animal, id_servico, data_realizacao, observacao) VALUES (?,?,?,?)");
+            "INSERT INTO animal_servico " +
+            "(id_animal, id_servico, data_realizacao, observacao, forma_pagamento, valor_pago) " +
+            "VALUES (?,?,?,?,?,?)");
 
         for (AnimalServico as : registros) {
             cmd.setInt(1, as.getAnimal().getIdAnimal());
             cmd.setInt(2, as.getServico().getIdServico());
             cmd.setDate(3, new java.sql.Date(as.getDataRealizacao().getTime()));
             cmd.setString(4, as.getObservacao());
+            cmd.setString(5, as.getFormaPagamento());
+            cmd.setDouble(6, as.getValorPago());
             cmd.addBatch();
         }
 
@@ -80,7 +84,6 @@ public class AnimalServicoDAO implements IAnimalServicoDAO {
         return lista;
     }
 
-    // Mapeia incluindo o abrigo do animal
     private AnimalServico mapear(ResultSet rs) throws SQLException {
         Abrigo abrigo = new Abrigo();
         abrigo.setIdAbrigo(rs.getInt("id_abrigo"));
@@ -105,6 +108,8 @@ public class AnimalServicoDAO implements IAnimalServicoDAO {
             .servico(servico)
             .dataRealizacao(rs.getDate("data_realizacao"))
             .observacao(rs.getString("observacao"))
+            .formaPagamento(rs.getString("forma_pagamento"))
+            .valorPago(rs.getDouble("valor_pago"))
             .build();
     }
 }

@@ -10,12 +10,12 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
     <div class="alert-box">
-        <h2>⚠️ Animais Não Vacinados</h2>
+        <h2>️ Animais Não Vacinados</h2>
         <%
             List<Animal> lista = (List<Animal>) request.getAttribute("lista");
             if (lista != null && !lista.isEmpty()) {
@@ -45,14 +45,14 @@
         </p>
         <% } else { %>
         <div class="msg-success" style="margin-top:10px;">
-            ✔️ Todos os animais estão vacinados!
+             Todos os animais estão vacinados!
         </div>
         <% } %>
     </div>
     <div class="form-actions">
-        <a href="index.html" class="btn btn-back">⬅️ Voltar ao Início</a>
+        <a href="index.html" class="btn btn-back"> Voltar ao Início</a>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer> ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

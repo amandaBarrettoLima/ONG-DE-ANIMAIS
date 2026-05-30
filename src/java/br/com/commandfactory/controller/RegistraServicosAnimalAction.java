@@ -3,7 +3,6 @@ package br.com.commandfactory.controller;
 import DAO.IAnimalServicoDAO;
 import DAO.IServicoAdicionalDAO;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -14,11 +13,10 @@ import javax.servlet.http.HttpServletResponse;
 import model.Animal;
 import model.AnimalServico;
 import model.ServicoAdicional;
+import pagamento.PagamentoFactory;
+import pagamento.RegraDePagamento;
+import pagamento.Venda;
 
-/**
- * Recebe o id do animal + ids dos servicos selecionados,
- * busca cada servico no banco e registra a associacao.
- */
 public class RegistraServicosAnimalAction implements ICommand {
 
     private final IAnimalServicoDAO animalServicoDAO;
@@ -35,9 +33,10 @@ public class RegistraServicosAnimalAction implements ICommand {
             throws ServletException, IOException {
         try {
             int idAnimal = Integer.parseInt(req.getParameter("txtidanimal"));
-            String[] idsServicos = req.getParameterValues("chkServico");
-            String dataStr = req.getParameter("txtdata");
-            String observacao = req.getParameter("txtobservacao");
+            String[] idsServicos  = req.getParameterValues("chkServico");
+            String dataStr        = req.getParameter("txtdata");
+            String observacao     = req.getParameter("txtobservacao");
+            String tipoPagamento  = req.getParameter("tipoPagamento");
 
             if (idsServicos == null || idsServicos.length == 0) {
                 req.setAttribute("message", "Selecione ao menos um serviço.");
@@ -45,34 +44,52 @@ public class RegistraServicosAnimalAction implements ICommand {
             }
 
             Date dataRealizacao = new SimpleDateFormat("yyyy-MM-dd").parse(dataStr);
+
             Animal animal = new Animal();
             animal.setIdAnimal(idAnimal);
 
-            // Busca os servicos selecionados no banco (garante valores corretos)
+            // Busca servicos selecionados no banco
             List<ServicoAdicional> todos = servicoDAO.consultarTodos();
-            List<AnimalServico> registros = new ArrayList<>();
+            List<ServicoAdicional> selecionados = new ArrayList<>();
 
             for (String idStr : idsServicos) {
                 int idServico = Integer.parseInt(idStr);
                 todos.stream()
                     .filter(s -> s.getIdServico() == idServico)
                     .findFirst()
-                    .ifPresent(servico -> registros.add(
-                        AnimalServico.builder()
-                            .animal(animal)
-                            .servico(servico)
-                            .dataRealizacao(dataRealizacao)
-                            .observacao(observacao)
-                            .build()
-                    ));
+                    .ifPresent(selecionados::add);
+            }
+
+            // Calcula valor com a regra de pagamento (Strategy / DIP)
+            RegraDePagamento regra = PagamentoFactory.criar(tipoPagamento);
+            Venda venda = new Venda();
+            venda.setRegraDePagamento(regra);
+            double totalPago = venda.calcularTotal(selecionados);
+
+            // Divide o valor pago igualmente entre os servicos registrados
+            double valorPorServico = selecionados.isEmpty() ? 0 : totalPago / selecionados.size();
+
+            // Monta os registros com forma de pagamento e valor
+            List<AnimalServico> registros = new ArrayList<>();
+            for (ServicoAdicional servico : selecionados) {
+                registros.add(AnimalServico.builder()
+                    .animal(animal)
+                    .servico(servico)
+                    .dataRealizacao(dataRealizacao)
+                    .observacao(observacao)
+                    .formaPagamento(regra.getNomePagamento())
+                    .valorPago(valorPorServico)
+                    .build());
             }
 
             animalServicoDAO.registrar(registros);
 
-            // Retorna o historico atualizado do animal
+            // Envia resultado para a JSP
             List<AnimalServico> historico = animalServicoDAO.consultarPorAnimal(idAnimal);
-            req.setAttribute("historico", historico);
-            req.setAttribute("idAnimal", idAnimal);
+            req.setAttribute("historico",      historico);
+            req.setAttribute("idAnimal",       idAnimal);
+            req.setAttribute("totalPago",      String.format("R$ %.2f", totalPago));
+            req.setAttribute("tipoPagamento",  regra.getNomePagamento());
             return "resultadoServicosDoAnimal.jsp";
 
         } catch (Exception ex) {

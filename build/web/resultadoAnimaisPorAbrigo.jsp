@@ -11,7 +11,7 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
@@ -20,7 +20,7 @@
             Abrigo abrigo = (Abrigo) request.getAttribute("abrigo");
             List<Animal> animais = abrigo.listarAnimal();
         %>
-        <h2>🏠 Animais do Abrigo: <%= abrigo.getNomeAbrigo() %></h2>
+        <h2> Animais do Abrigo: <%= abrigo.getNomeAbrigo() %></h2>
         <p style="color:var(--texto-suave);font-size:0.85rem;margin-bottom:14px;">
             <%= abrigo.getEndereco().getCidade() %> — Tel: <%= abrigo.getTelefone() %>
         </p>
@@ -44,7 +44,7 @@
                     <td><%= a.getRaca() %></td>
                     <td><%= a.getIdade() %> anos</td>
                     <td><%= a.getSexo() %></td>
-                    <td><%= a.getVacinado() ? "✅ Sim" : "❌ Não" %></td>
+                    <td><%= a.getVacinado() ? " Sim" : " Não" %></td>
                 </tr>
                 <% } %>
             </tbody>
@@ -52,10 +52,10 @@
         <% } %>
 
         <div class="form-actions" style="margin-top:20px;">
-            <a href="index.html" class="btn btn-back">⬅️ Voltar ao Início</a>
+            <a href="index.html" class="btn btn-back">️ Voltar ao Início</a>
         </div>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer>ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

@@ -9,12 +9,12 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
     <div class="card">
-        <h2>🔍 Resultado — Consulta Animal por ID</h2>
+        <h2> Resultado — Consulta Animal por ID</h2>
         <%
             Animal a = (Animal) request.getAttribute("a");
             if (a != null && a.getNomeAnimal() != null) {
@@ -29,8 +29,8 @@
             <div class="detalhe-item"><label>Peso</label><span><%= a.getPeso() %> kg</span></div>
             <div class="detalhe-item"><label>Vacinado</label>
                 <span>
-                    <% if(a.getVacinado()){ %><span class="badge-sim">✔ Sim</span>
-                    <% } else { %><span class="badge-nao">✘ Não</span><% } %>
+                    <% if(a.getVacinado()){ %><span class="badge-sim"> Sim</span>
+                    <% } else { %><span class="badge-nao"> Não</span><% } %>
                 </span>
             </div>
             <div class="detalhe-item"><label>Data de Entrada</label><span><%= a.getDataEntrada() %></span></div>
@@ -43,10 +43,10 @@
         <div class="msg-error">Animal não encontrado.</div>
         <% } %>
         <div class="form-actions" style="margin-top:20px;">
-            <a href="index.html" class="btn btn-back">⬅️ Voltar ao Início</a>
+            <a href="index.html" class="btn btn-back">️ Voltar ao Início</a>
         </div>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer> ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

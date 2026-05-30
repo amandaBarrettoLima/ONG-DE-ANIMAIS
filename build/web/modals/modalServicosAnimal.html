@@ -1,7 +1,7 @@
 <div class="modal-overlay" id="modalServicosAnimal">
     <div class="modal">
         <button class="modal-close" onclick="fecharModal('modalServicosAnimal')">✕</button>
-        <h3>🩺 Serviços Adicionais</h3>
+        <h3>Registrar Serviços</h3>
         <form action="ManterAnimalServico" method="POST">
             <input type="hidden" name="btnop" value="RegistraServicos">
 
@@ -31,15 +31,35 @@
                     <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
                         <input type="number" name="chkServico" placeholder="ID do serviço"
                                min="1" required style="width:100%">
-                        <button type="button" onclick="adicionarCampoServico()"
-                                class="btn btn-animal"
-                                style="white-space:nowrap;padding:8px 12px;">+ Adicionar</button>
+                        
                     </div>
                 </div>
             </fieldset>
 
+            <fieldset style="margin-top:14px;padding:14px;border:1px solid var(--borda);border-radius:6px;">
+                <legend style="font-weight:600;padding:0 8px;font-size:0.9rem;">Forma de Pagamento</legend>
+                <div class="radio-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;">
+                    <label class="radio-card" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--borda);border-radius:6px;cursor:pointer;">
+                        <input type="radio" name="tipoPagamento" value="pix" required>
+                        <span>Pix</span>
+                    </label>
+                    <label class="radio-card" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--borda);border-radius:6px;cursor:pointer;">
+                        <input type="radio" name="tipoPagamento" value="debito">
+                        <span>Débito</span>
+                    </label>
+                    <label class="radio-card" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--borda);border-radius:6px;cursor:pointer;">
+                        <input type="radio" name="tipoPagamento" value="credito">
+                        <span>Crédito <small style="color:var(--texto-suave)">(+5%)</small></span>
+                    </label>
+                    <label class="radio-card" style="display:flex;align-items:center;gap:8px;padding:10px 14px;border:1.5px solid var(--borda);border-radius:6px;cursor:pointer;">
+                        <input type="radio" name="tipoPagamento" value="dinheiro">
+                        <span>Dinheiro</span>
+                    </label>
+                </div>
+            </fieldset>
+
             <div class="form-actions" style="margin-top:16px;">
-                <button type="submit" class="btn btn-success">💾 Registrar Serviços</button>
+                <button type="submit" class="btn btn-success">Registrar</button>
                 <button type="button" class="btn btn-back"
                         onclick="fecharModal('modalServicosAnimal')">Cancelar</button>
             </div>

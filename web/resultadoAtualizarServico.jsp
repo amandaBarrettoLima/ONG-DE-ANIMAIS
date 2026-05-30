@@ -9,12 +9,12 @@
 </head>
 <body>
 <header>
-    <div class="logo">🐾</div>
+    <div class="logo"></div>
     <div><h1>ONG Animais</h1><p>Sistema de Gerenciamento</p></div>
 </header>
 <div class="container">
     <div class="card">
-        <h2>✏️ Atualizar Serviço</h2>
+        <h2> Atualizar Serviço</h2>
         <% ServicoAdicional s = (ServicoAdicional) request.getAttribute("s"); %>
         <form action="ManterServico" method="POST">
             <input type="hidden" name="btnop" value="EfetivaAtualiza">
@@ -34,12 +34,12 @@
                 </div>
             </div>
             <div class="form-actions" style="margin-top:20px;">
-                <button type="submit" class="btn btn-success">💾 Salvar</button>
+                <button type="submit" class="btn btn-success">Salvar</button>
                 <a href="index.html" class="btn btn-back">Cancelar</a>
             </div>
         </form>
     </div>
 </div>
-<footer>🐾 ONG Animais — Sistema de Gestão</footer>
+<footer> ONG Animais — Sistema de Gestão</footer>
 </body>
 </html>

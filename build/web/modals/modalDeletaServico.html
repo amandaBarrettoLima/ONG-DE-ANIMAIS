@@ -1,7 +1,7 @@
 <div class="modal-overlay" id="modalDeletaServico">
     <div class="modal">
         <button class="modal-close" onclick="fecharModal('modalDeletaServico')">✕</button>
-        <h3>🗑️ Deletar Serviço</h3>
+        <h3>️ Deletar Serviço</h3>
         <form action="ManterServico" method="POST">
             <input type="hidden" name="btnop" value="Deleta">
             <div class="form-group">
@@ -9,7 +9,7 @@
                 <input type="number" name="txtid" placeholder="Ex: 1" required min="1">
             </div>
             <div class="form-actions">
-                <button type="submit" class="btn btn-danger" onclick="return confirm('Confirmar exclusão?')">🗑️ Deletar</button>
+                <button type="submit" class="btn btn-danger" onclick="return confirm('Confirmar exclusão?')">️ Deletar</button>
                 <button type="button" class="btn btn-back" onclick="fecharModal('modalDeletaServico')">Cancelar</button>
             </div>
         </form>

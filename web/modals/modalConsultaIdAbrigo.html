@@ -1,12 +1,12 @@
 <div class="modal-overlay" id="modalConsultaIdAbrigo">
     <div class="modal">
         <button class="modal-close" onclick="fecharModal('modalConsultaIdAbrigo')">✕</button>
-        <h3>🔍 Consultar Abrigo por ID</h3>
+        <h3>Consultar Abrigo por ID</h3>
         <form action="ManterAbrigo" method="POST">
             <input type="hidden" name="btnop" value="ConsultaById">
             <div class="form-group"><label>ID do Abrigo</label><input type="number" name="txtid" required min="1"></div>
             <div class="form-actions">
-                <button type="submit" class="btn btn-primary">🔍 Consultar</button>
+                <button type="submit" class="btn btn-primary">Consultar</button>
                 <button type="button" class="btn btn-back" onclick="fecharModal('modalConsultaIdAbrigo')">Cancelar</button>
             </div>
         </form>
